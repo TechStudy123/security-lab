@@ -1,0 +1,14 @@
+{
+  "name": "security-lab",
+  "build": { "dockerfile": "Dockerfile" },
+  "runArgs": ["--cap-add=NET_ADMIN"],
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.fontSize": 16,
+        "editor.fontSize": 16
+      }
+    }
+  }
+}
