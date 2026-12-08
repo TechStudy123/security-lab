@@ -39,6 +39,7 @@ for i in range(2):
 for it in [1,10000,100000,600000]:
   t=time.time(); hashlib.pbkdf2_hmac(\"sha256\",pw,b\"salt\",it); print(it, round(time.time()-t,3))'"
 sec "H7c Linux の権限"
+run "sudo userdel -r alice 2>/dev/null; sudo userdel -r bob 2>/dev/null; sudo groupdel sales 2>/dev/null; sudo rm -rf /srv/share; sudo -n -l | tail -2"
 run "sudo useradd -m alice && sudo useradd -m bob && sudo groupadd sales && sudo usermod -aG sales alice && sudo mkdir -p /srv/share && echo secret | sudo tee /srv/share/plan.txt >/dev/null && sudo chown alice:sales /srv/share/plan.txt && sudo chmod 640 /srv/share/plan.txt && ls -l /srv/share && sudo -u alice cat /srv/share/plan.txt; sudo -u bob cat /srv/share/plan.txt; echo rc=\$?; id alice; id bob"
 run "sudo userdel -r alice; sudo userdel -r bob; sudo groupdel sales; sudo rm -rf /srv/share; echo cleaned"
 sec "H8a nftables"
