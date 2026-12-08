@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")"; OUT=result2.md; : > $OUT; W=work2; rm -rf $W; mkdir $W
+run(){ echo '```' >> $OUT; echo "\$ $*" >> $OUT; local s=$(date +%s.%N); bash -c "$*" >> $OUT 2>&1; echo "[rc=$? time=$(python3 -c "print(round($(date +%s.%N)-$s,2))")s]" >> $OUT; echo '```' >> $OUT; }
+run "cd $W && printf 'requests==2.19.1\nurllib3==1.23\njinja2==2.10\nflask==0.12.2\n' > requirements.txt && pip-audit -r requirements.txt --no-deps --disable-pip --progress-spinner off; echo rc=\$?"
+run "cd $W && pip-audit -r requirements.txt --progress-spinner off; echo rc=\$?"
+run "cd $W && pip-audit -r requirements.txt --no-deps --disable-pip --progress-spinner off -f json -o a.json; python3 -c 'import json;d=json.load(open(\"a.json\"));[print(x[\"name\"],x[\"version\"],v[\"id\"],v.get(\"aliases\"),v.get(\"fix_versions\")) for x in d[\"dependencies\"] for v in x.get(\"vulns\",[])]'"
+run "(nohup python3 -m http.server 8080 >/dev/null 2>&1 &); (nohup python3 -m http.server 8081 --directory /tmp >/dev/null 2>&1 &); sleep 2; sudo nft add table inet lab && sudo nft add chain inet lab input '{ type filter hook input priority 0; policy accept; }' && sudo nft add rule inet lab input iif lo tcp dport 8080 accept && sudo nft add rule inet lab input iif lo tcp dport 8081 drop && sudo nft list table inet lab; curl -s -o /dev/null --max-time 3 -w '8080:%{http_code}\n' http://127.0.0.1:8080/; curl -s -o /dev/null --max-time 3 -w '8081:%{http_code}\n' http://127.0.0.1:8081/; sudo nft delete table inet lab; echo deleted"
+run "sudo nft add table inet lab3 && sudo nft add chain inet lab3 input '{ type filter hook input priority 0; policy accept; }' && sudo nft add rule inet lab3 input iif lo ct state established,related accept && sudo nft add rule inet lab3 input iif lo tcp dport 8080 accept && sudo nft add rule inet lab3 input iif lo drop && curl -s -o /dev/null --max-time 3 -w '8080:%{http_code}\n' http://127.0.0.1:8080/; curl -s -o /dev/null --max-time 3 -w '8081:%{http_code}\n' http://127.0.0.1:8081/; sudo nft delete table inet lab3; echo deleted; curl -s -o /dev/null --max-time 3 -w 'after 8081:%{http_code}\n' http://127.0.0.1:8081/"
+run "pkill -f 'http.server 808' ; echo stopped"
+run "apt-cache policy xxd | head -3; od -An -tx1 -N16 /bin/ls"
+rm -rf $W
